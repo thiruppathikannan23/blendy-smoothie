@@ -1,0 +1,11 @@
+{
+  "name": "blendy-smoothie",
+  "version": "1.0.0",
+  "description": "Blendy — Real fruit smoothies landing page",
+  "scripts": {
+    "dev": "npx serve . -l 3000 --no-clipboard",
+    "start": "npx serve . -l 3000 --no-clipboard"
+  },
+  "keywords": ["smoothie", "landing-page"],
+  "license": "MIT"
+}

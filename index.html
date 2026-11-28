@@ -369,6 +369,534 @@
       translate: 0 0;
     }
 
+    /* ============ OVERLAY PAGES ============ */
+    .page-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0,0,0,0.0);
+      display: flex;
+      align-items: stretch;
+      justify-content: flex-end;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease, background 0.4s ease;
+    }
+    .page-overlay.active {
+      pointer-events: auto;
+      opacity: 1;
+      background: rgba(0,0,0,0.35);
+    }
+    .page-panel {
+      width: 100%;
+      max-width: 560px;
+      height: 100%;
+      background: #fff;
+      color: #333;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.3, 1);
+      box-shadow: -8px 0 40px rgba(0,0,0,0.15);
+      user-select: auto;
+      -webkit-user-select: auto;
+    }
+    .page-overlay.active .page-panel {
+      transform: translateX(0);
+    }
+    .page-overlay.full-page .page-panel {
+      max-width: 100%;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 32px 20px;
+      border-bottom: 1px solid #eee;
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 2;
+    }
+    .panel-header h2 {
+      font-family: 'Baloo 2', system-ui, sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      color: #333;
+      letter-spacing: -0.01em;
+    }
+    .panel-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: #f5f5f5;
+      color: #555;
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+      pointer-events: auto;
+    }
+    .panel-close:hover {
+      background: #e8e8e8;
+    }
+    .panel-body {
+      padding: 24px 32px 40px;
+    }
+
+    /* ---- Shop Page (full width) ---- */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 28px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.14);
+    }
+    .product-card-img {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .product-card-img .card-bottle {
+      width: 50%;
+      height: 80%;
+      background-repeat: no-repeat;
+      position: relative;
+      z-index: 2;
+    }
+    .product-card-info {
+      padding: 20px 24px 24px;
+      text-align: center;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .product-card-info h3 {
+      font-family: 'Poppins', system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: #333;
+    }
+    .product-card-info .product-desc {
+      font-size: 14px;
+      color: #888;
+      line-height: 1.5;
+    }
+    .product-card-info .product-price {
+      font-family: 'Poppins', system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      color: #333;
+      margin: 4px 0;
+    }
+    .btn-add-cart {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 50px;
+      color: #fff;
+      font-family: 'Poppins', system-ui, sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: auto;
+    }
+    .btn-add-cart:hover {
+      transform: scale(1.04);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+    }
+    .btn-add-cart svg {
+      width: 18px;
+      height: 18px;
+    }
+    .btn-add-cart.added {
+      background: #4CAF50 !important;
+    }
+
+    /* ---- Cart ---- */
+    .cart-empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: #aaa;
+    }
+    .cart-empty svg {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 16px;
+      opacity: 0.3;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .cart-item-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cart-item-thumb .ci-bottle {
+      width: 32px;
+      height: 50px;
+      background-repeat: no-repeat;
+    }
+    .cart-item-details {
+      flex: 1;
+    }
+    .cart-item-details h4 {
+      font-family: 'Poppins', system-ui, sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      color: #333;
+      margin-bottom: 4px;
+    }
+    .cart-item-details .ci-price {
+      font-size: 14px;
+      color: #888;
+    }
+    .cart-qty {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .cart-qty button {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid #ddd;
+      background: #fff;
+      color: #555;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s;
+    }
+    .cart-qty button:hover {
+      border-color: #999;
+    }
+    .cart-qty span {
+      font-weight: 600;
+      font-size: 16px;
+      min-width: 20px;
+      text-align: center;
+      color: #333;
+    }
+    .cart-remove {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: none;
+      color: #ccc;
+      font-size: 20px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: color 0.2s;
+    }
+    .cart-remove:hover {
+      color: #e53935;
+    }
+    .cart-summary {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 2px solid #eee;
+    }
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 15px;
+      color: #666;
+    }
+    .cart-row.total {
+      font-weight: 700;
+      font-size: 20px;
+      color: #333;
+      padding: 12px 0;
+      border-top: 1px solid #eee;
+      margin-top: 8px;
+    }
+    .btn-checkout {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #C2B0DC, #9B7FBF);
+      color: #fff;
+      font-family: 'Poppins', system-ui, sans-serif;
+      font-weight: 600;
+      font-size: 17px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-checkout:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(155,127,191,0.35);
+    }
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -10px;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 9px;
+      background: #e53935;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+      pointer-events: none;
+    }
+    .cart-link-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    /* ---- Register ---- */
+    .register-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-group label {
+      font-family: 'Poppins', system-ui, sans-serif;
+      font-weight: 500;
+      font-size: 14px;
+      color: #555;
+    }
+    .form-group input {
+      padding: 14px 16px;
+      border: 1.5px solid #ddd;
+      border-radius: 12px;
+      font-family: 'Poppins', system-ui, sans-serif;
+      font-size: 15px;
+      color: #333;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus {
+      border-color: #9B7FBF;
+    }
+    .btn-register {
+      padding: 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #C2B0DC, #9B7FBF);
+      color: #fff;
+      font-family: 'Poppins', system-ui, sans-serif;
+      font-weight: 600;
+      font-size: 17px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-register:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(155,127,191,0.35);
+    }
+    .register-success {
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .register-success .check-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #4CAF50;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin: 0 auto 16px;
+    }
+    .register-success h3 {
+      font-size: 22px;
+      color: #333;
+      margin-bottom: 8px;
+    }
+    .register-success p {
+      color: #888;
+      font-size: 15px;
+    }
+    .register-divider {
+      text-align: center;
+      position: relative;
+      margin: 8px 0;
+    }
+    .register-divider::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: #eee;
+    }
+    .register-divider span {
+      position: relative;
+      background: #fff;
+      padding: 0 16px;
+      font-size: 13px;
+      color: #aaa;
+    }
+    .login-link {
+      text-align: center;
+      font-size: 14px;
+      color: #888;
+    }
+    .login-link a {
+      color: #9B7FBF;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* ---- Toast notification ---- */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #333;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-family: 'Poppins', system-ui, sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      z-index: 200;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      opacity: 0;
+      transition: transform 0.4s cubic-bezier(0.22, 0.8, 0.3, 1), opacity 0.4s ease;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Checkout success overlay */
+    .checkout-success {
+      text-align: center;
+      padding: 60px 24px;
+    }
+    .checkout-success .big-check {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #66BB6A, #4CAF50);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      margin: 0 auto 20px;
+      animation: pop-in 0.5s cubic-bezier(0.22, 0.8, 0.3, 1);
+    }
+    @keyframes pop-in {
+      0% { transform: scale(0); }
+      100% { transform: scale(1); }
+    }
+    .checkout-success h3 {
+      font-family: 'Baloo 2', system-ui, sans-serif;
+      font-weight: 800;
+      font-size: 26px;
+      color: #333;
+      margin-bottom: 8px;
+    }
+    .checkout-success p {
+      color: #888;
+      font-size: 15px;
+      max-width: 320px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    .btn-continue {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 14px 36px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #C2B0DC, #9B7FBF);
+      color: #fff;
+      font-family: 'Poppins', system-ui, sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .btn-continue:hover {
+      transform: scale(1.04);
+    }
+
+    @media (max-width: 600px) {
+      .page-panel {
+        max-width: 100%;
+      }
+      .shop-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        padding: 0 12px;
+      }
+      .product-card-info {
+        padding: 12px 14px 16px;
+      }
+      .product-card-info h3 { font-size: 16px; }
+      .product-card-info .product-price { font-size: 20px; }
+      .btn-add-cart { padding: 10px 18px; font-size: 13px; }
+      .panel-header { padding: 18px 20px 14px; }
+      .panel-header h2 { font-size: 22px; }
+      .panel-body { padding: 18px 20px 32px; }
+    }
+
     /* Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
       .fruit-inner {
@@ -537,9 +1065,9 @@
       </div>
 
       <nav class="account-links reveal-ui" id="accountLinks" aria-label="User account">
-        <a href="#" class="ui-text">Cart</a>
+        <span class="cart-link-wrap"><a href="#" class="ui-text" id="cartLink">Cart</a><span class="cart-badge" id="cartBadge" style="display:none">0</span></span>
         <span class="account-sep ui-text" aria-hidden="true">|</span>
-        <a href="#" class="ui-text">Register</a>
+        <a href="#" class="ui-text" id="registerLink">Register</a>
       </nav>
     </div>
 
@@ -1054,5 +1582,399 @@
 
   })();
   </script>
+  <!-- ========== SHOP OVERLAY ========== -->
+  <div class="page-overlay full-page" id="shopOverlay">
+    <div class="page-panel">
+      <div class="panel-header">
+        <h2>Shop Smoothies</h2>
+        <button class="panel-close" onclick="closeOverlay('shopOverlay')" aria-label="Close">✕</button>
+      </div>
+      <div class="panel-body">
+        <div class="shop-grid" id="shopGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== CART OVERLAY ========== -->
+  <div class="page-overlay" id="cartOverlay">
+    <div class="page-panel">
+      <div class="panel-header">
+        <h2>Your Cart</h2>
+        <button class="panel-close" onclick="closeOverlay('cartOverlay')" aria-label="Close">✕</button>
+      </div>
+      <div class="panel-body" id="cartBody">
+        <!-- Cart contents rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== REGISTER OVERLAY ========== -->
+  <div class="page-overlay" id="registerOverlay">
+    <div class="page-panel">
+      <div class="panel-header">
+        <h2>Create Account</h2>
+        <button class="panel-close" onclick="closeOverlay('registerOverlay')" aria-label="Close">✕</button>
+      </div>
+      <div class="panel-body" id="registerBody">
+        <form class="register-form" id="registerForm" onsubmit="return handleRegister(event)">
+          <div class="form-group">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" placeholder="john@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" placeholder="Min. 6 characters" minlength="6" required>
+          </div>
+          <div class="form-group">
+            <label for="regConfirm">Confirm Password</label>
+            <input type="password" id="regConfirm" placeholder="Repeat password" minlength="6" required>
+          </div>
+          <button type="submit" class="btn-register">Create Account</button>
+          <div class="register-divider"><span>or</span></div>
+          <p class="login-link">Already have an account? <a href="#" onclick="showToast('Login coming soon!');return false;">Sign In</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ========== E-COMMERCE SCRIPT ========== -->
+  <script>
+  (function() {
+    /* ---- Product Data ---- */
+    const PRODUCTS = [
+      {
+        id: 'berry', name: 'Berry Smoothie', word: 'Berry',
+        price: 10, color: '#C2B0DC', btnColor: '#9B7FBF',
+        desc: 'Blueberry, Raspberry & Blackberry blend — 250 ml',
+        sheet: "https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_8803e421-29b1-4c24-8efd-54cae3f479b4.png",
+        bottle: [233, 60, 598, 917]
+      },
+      {
+        id: 'kiwi', name: 'Kiwi Smoothie', word: 'Kiwi',
+        price: 10, color: '#B4D58A', btnColor: '#7FB356',
+        desc: 'Kiwi, Apple, Lime & Green Tea blend — 250 ml',
+        sheet: "https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_b5695e60-72da-4b5b-bfb7-a091d528af75.png",
+        bottle: [217, 90, 610, 874]
+      },
+      {
+        id: 'banana', name: 'Banana Smoothie', word: 'Banana',
+        price: 10, color: '#F3DA8A', btnColor: '#D4B44A',
+        desc: 'Banana, Natural Yogurt & Honey blend — 250 ml',
+        sheet: "https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_6cf14029-4bce-4c9a-b9fc-1c5b185082e3.png",
+        bottle: [194, 76, 579, 873]
+      },
+      {
+        id: 'strawberry', name: 'Strawberry Smoothie', word: 'Strawberry',
+        price: 10, color: '#F2AFC0', btnColor: '#D97B94',
+        desc: 'Strawberry, Banana & Apple blend — 250 ml',
+        sheet: "https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_055135_cbfb5a8d-c52b-4358-a6ee-d941c6c42285.png",
+        bottle: [226, 88, 594, 887]
+      }
+    ];
+
+    /* ---- Cart State (localStorage backed) ---- */
+    let cart = JSON.parse(localStorage.getItem('blendy_cart') || '[]');
+
+    function saveCart() {
+      localStorage.setItem('blendy_cart', JSON.stringify(cart));
+      updateCartBadge();
+    }
+
+    function addToCart(productId) {
+      const existing = cart.find(c => c.id === productId);
+      if (existing) {
+        existing.qty++;
+      } else {
+        cart.push({ id: productId, qty: 1 });
+      }
+      saveCart();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(c => c.id !== productId);
+      saveCart();
+    }
+
+    function updateQty(productId, delta) {
+      const item = cart.find(c => c.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        removeFromCart(productId);
+      } else {
+        saveCart();
+      }
+    }
+
+    function getCartTotal() {
+      return cart.reduce((sum, c) => {
+        const p = PRODUCTS.find(pr => pr.id === c.id);
+        return sum + (p ? p.price * c.qty : 0);
+      }, 0);
+    }
+
+    function getCartCount() {
+      return cart.reduce((sum, c) => sum + c.qty, 0);
+    }
+
+    /* ---- Badge ---- */
+    function updateCartBadge() {
+      const badge = document.getElementById('cartBadge');
+      const count = getCartCount();
+      if (count > 0) {
+        badge.textContent = count;
+        badge.style.display = 'flex';
+      } else {
+        badge.style.display = 'none';
+      }
+    }
+
+    /* ---- Bottle CSS crop helper ---- */
+    function bottleStyle(product, targetW, targetH) {
+      const [bx, by, bw, bh] = product.bottle;
+      const s = targetW / bw;
+      const bgSize = 2048 * s;
+      return `background-image:url('${product.sheet}');background-size:${bgSize}px ${bgSize}px;background-position:${-bx * s}px ${-by * s}px;width:${targetW}px;height:${bh * s}px;`;
+    }
+
+    /* ---- Toast ---- */
+    let toastTimer = null;
+    window.showToast = function(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    };
+
+    /* ---- Overlay Controls ---- */
+    window.openOverlay = function(id) {
+      document.getElementById(id).classList.add('active');
+      document.body.style.overflow = 'hidden';
+    };
+    window.closeOverlay = function(id) {
+      document.getElementById(id).classList.remove('active');
+      // Check if any other overlay is open
+      const anyOpen = document.querySelectorAll('.page-overlay.active').length;
+      if (!anyOpen) document.body.style.overflow = '';
+    };
+
+    // Click backdrop to close
+    document.querySelectorAll('.page-overlay').forEach(ov => {
+      ov.addEventListener('click', e => {
+        if (e.target === ov) closeOverlay(ov.id);
+      });
+    });
+
+    /* ---- Render Shop ---- */
+    function renderShop() {
+      const grid = document.getElementById('shopGrid');
+      grid.innerHTML = PRODUCTS.map(p => `
+        <div class="product-card">
+          <div class="product-card-img" style="background:${p.color};">
+            <div class="card-bottle" style="${bottleStyle(p, 120, 180)}"></div>
+          </div>
+          <div class="product-card-info">
+            <h3>${p.name}</h3>
+            <p class="product-desc">${p.desc}</p>
+            <div class="product-price">$${p.price.toFixed(2)}</div>
+            <button class="btn-add-cart" id="addBtn-${p.id}" style="background:${p.btnColor}" onclick="handleAddToCart('${p.id}', this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.handleAddToCart = function(productId, btn) {
+      addToCart(productId);
+      const p = PRODUCTS.find(pr => pr.id === productId);
+      showToast(`${p.name} added to cart!`);
+      btn.classList.add('added');
+      btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Added!`;
+      setTimeout(() => {
+        btn.classList.remove('added');
+        btn.style.background = p.btnColor;
+        btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> Add to Cart`;
+      }, 1500);
+    };
+
+    /* ---- Render Cart ---- */
+    function renderCart() {
+      const body = document.getElementById('cartBody');
+      if (cart.length === 0) {
+        body.innerHTML = `
+          <div class="cart-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <h3 style="color:#999;font-size:18px;margin-bottom:8px;">Your cart is empty</h3>
+            <p style="color:#bbb;font-size:14px;">Browse our smoothies and add something delicious!</p>
+            <button class="btn-continue" onclick="closeOverlay('cartOverlay');openOverlay('shopOverlay')" style="margin-top:20px;">Shop Now</button>
+          </div>`;
+        return;
+      }
+
+      let html = '';
+      cart.forEach(item => {
+        const p = PRODUCTS.find(pr => pr.id === item.id);
+        if (!p) return;
+        html += `
+          <div class="cart-item">
+            <div class="cart-item-thumb" style="background:${p.color};">
+              <div class="ci-bottle" style="${bottleStyle(p, 32, 50)}"></div>
+            </div>
+            <div class="cart-item-details">
+              <h4>${p.name}</h4>
+              <span class="ci-price">$${p.price.toFixed(2)} each</span>
+            </div>
+            <div class="cart-qty">
+              <button onclick="changeQty('${p.id}', -1)">−</button>
+              <span>${item.qty}</span>
+              <button onclick="changeQty('${p.id}', +1)">+</button>
+            </div>
+            <button class="cart-remove" onclick="removeItem('${p.id}')" aria-label="Remove">✕</button>
+          </div>`;
+      });
+
+      const subtotal = getCartTotal();
+      const shipping = subtotal > 0 ? 2.99 : 0;
+      const total = subtotal + shipping;
+
+      html += `
+        <div class="cart-summary">
+          <div class="cart-row"><span>Subtotal</span><span>$${subtotal.toFixed(2)}</span></div>
+          <div class="cart-row"><span>Shipping</span><span>$${shipping.toFixed(2)}</span></div>
+          <div class="cart-row total"><span>Total</span><span>$${total.toFixed(2)}</span></div>
+          <button class="btn-checkout" onclick="handleCheckout()">Checkout — $${total.toFixed(2)}</button>
+        </div>`;
+
+      body.innerHTML = html;
+    }
+
+    window.changeQty = function(id, delta) {
+      updateQty(id, delta);
+      renderCart();
+    };
+
+    window.removeItem = function(id) {
+      removeFromCart(id);
+      renderCart();
+      showToast('Item removed from cart');
+    };
+
+    window.handleCheckout = function() {
+      const total = getCartTotal() + 2.99;
+      cart = [];
+      saveCart();
+      const body = document.getElementById('cartBody');
+      body.innerHTML = `
+        <div class="checkout-success">
+          <div class="big-check">✓</div>
+          <h3>Order Placed!</h3>
+          <p>Thank you for your order of <strong>$${total.toFixed(2)}</strong>. Your fresh smoothies will be on their way soon! 🍹</p>
+          <button class="btn-continue" onclick="closeOverlay('cartOverlay')">Continue Shopping</button>
+        </div>`;
+    };
+
+    /* ---- Register Handler ---- */
+    window.handleRegister = function(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value;
+      const email = document.getElementById('regEmail').value;
+      const pw = document.getElementById('regPassword').value;
+      const confirm = document.getElementById('regConfirm').value;
+
+      if (pw !== confirm) {
+        showToast('Passwords do not match!');
+        return false;
+      }
+
+      // Store user (demo — localStorage)
+      const users = JSON.parse(localStorage.getItem('blendy_users') || '[]');
+      if (users.find(u => u.email === email)) {
+        showToast('An account with this email already exists');
+        return false;
+      }
+      users.push({ name, email, createdAt: new Date().toISOString() });
+      localStorage.setItem('blendy_users', JSON.stringify(users));
+      localStorage.setItem('blendy_current_user', name);
+
+      document.getElementById('registerBody').innerHTML = `
+        <div class="register-success">
+          <div class="check-circle">✓</div>
+          <h3>Welcome, ${name}!</h3>
+          <p>Your account has been created. Start shopping for your favourite smoothies!</p>
+          <button class="btn-continue" onclick="closeOverlay('registerOverlay');openOverlay('shopOverlay')" style="margin-top:20px;">Start Shopping</button>
+        </div>`;
+
+      // Update nav
+      const regLink = document.getElementById('registerLink');
+      if (regLink) regLink.textContent = name.split(' ')[0];
+
+      showToast('Account created successfully! 🎉');
+      return false;
+    };
+
+    /* ---- Wire up nav links ---- */
+    document.getElementById('cartLink').addEventListener('click', e => {
+      e.preventDefault();
+      renderCart();
+      openOverlay('cartOverlay');
+    });
+
+    document.getElementById('registerLink').addEventListener('click', e => {
+      e.preventDefault();
+      // Reset form if needed
+      const form = document.getElementById('registerForm');
+      if (form) form.reset();
+      // Check if already registered
+      const currentUser = localStorage.getItem('blendy_current_user');
+      if (currentUser) {
+        document.getElementById('registerBody').innerHTML = `
+          <div class="register-success">
+            <div class="check-circle" style="background:#9B7FBF">👤</div>
+            <h3>Hi, ${currentUser}!</h3>
+            <p>You're already signed in. Happy shopping!</p>
+            <button class="btn-continue" onclick="closeOverlay('registerOverlay')" style="margin-top:20px;">Close</button>
+            <br><br>
+            <button class="btn-continue" style="background:#e53935;margin-top:8px;" onclick="localStorage.removeItem('blendy_current_user');document.getElementById('registerLink').textContent='Register';closeOverlay('registerOverlay');showToast('Signed out!');">Sign Out</button>
+          </div>`;
+      }
+      openOverlay('registerOverlay');
+    });
+
+    document.getElementById('shopNow').addEventListener('click', e => {
+      e.preventDefault();
+      renderShop();
+      openOverlay('shopOverlay');
+    });
+
+    /* Escape key to close overlays */
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.page-overlay.active').forEach(ov => closeOverlay(ov.id));
+      }
+    });
+
+    /* ---- Init ---- */
+    renderShop();
+    updateCartBadge();
+
+    // Restore logged-in user display
+    const currentUser = localStorage.getItem('blendy_current_user');
+    if (currentUser) {
+      const regLink = document.getElementById('registerLink');
+      if (regLink) regLink.textContent = currentUser.split(' ')[0];
+    }
+  })();
+  </script>
+
 </body>
 </html>
