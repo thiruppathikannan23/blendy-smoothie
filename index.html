@@ -540,6 +540,43 @@
       background: #4CAF50 !important;
     }
 
+    /* ---- Qty Stepper (replaces Add to Cart) ---- */
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 50px;
+      overflow: hidden;
+      margin-top: auto;
+      border: 2px solid;
+      height: 44px;
+    }
+    .qty-stepper .qs-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Poppins', system-ui, sans-serif;
+      transition: background 0.15s;
+    }
+    .qty-stepper .qs-btn:hover {
+      background: rgba(0,0,0,0.08);
+    }
+    .qty-stepper .qs-count {
+      min-width: 36px;
+      text-align: center;
+      font-family: 'Poppins', system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      user-select: none;
+    }
+
     /* ---- Cart ---- */
     .cart-empty {
       text-align: center;
@@ -892,6 +929,9 @@
       .product-card-info h3 { font-size: 16px; }
       .product-card-info .product-price { font-size: 20px; }
       .btn-add-cart { padding: 10px 18px; font-size: 13px; }
+      .qty-stepper { height: 38px; }
+      .qty-stepper .qs-btn { width: 34px; font-size: 18px; }
+      .qty-stepper .qs-count { min-width: 28px; font-size: 14px; }
       .panel-header { padding: 18px 20px 14px; }
       .panel-header h2 { font-size: 22px; }
       .panel-body { padding: 18px 20px 32px; }
@@ -1776,7 +1816,10 @@
     /* ---- Render Shop ---- */
     function renderShop() {
       const grid = document.getElementById('shopGrid');
-      grid.innerHTML = PRODUCTS.map(p => `
+      grid.innerHTML = PRODUCTS.map(p => {
+        const inCart = cart.find(c => c.id === p.id);
+        const qty = inCart ? inCart.qty : 0;
+        return `
         <div class="product-card">
           <div class="product-card-img" style="background:${p.color};">
             <div class="card-bottle" style="${bottleStyle(p, 120, 180)}"></div>
@@ -1785,26 +1828,59 @@
             <h3>${p.name}</h3>
             <p class="product-desc">${p.desc}</p>
             <div class="product-price">$${p.price.toFixed(2)}</div>
-            <button class="btn-add-cart" id="addBtn-${p.id}" style="background:${p.btnColor}" onclick="handleAddToCart('${p.id}', this)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-              Add to Cart
-            </button>
+            <div id="cartWidget-${p.id}">
+              ${qty > 0
+                ? buildStepper(p.id, qty, p.btnColor)
+                : buildAddBtn(p.id, p.btnColor)}
+            </div>
           </div>
-        </div>
-      `).join('');
+        </div>`;
+      }).join('');
     }
 
-    window.handleAddToCart = function(productId, btn) {
+    function buildAddBtn(productId, btnColor) {
+      return `<button class="btn-add-cart" style="background:${btnColor}" onclick="handleAddToCart('${productId}')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Add to Cart
+      </button>`;
+    }
+
+    function buildStepper(productId, qty, btnColor) {
+      return `<div class="qty-stepper" style="border-color:${btnColor};color:${btnColor}">
+        <button class="qs-btn" onclick="handleStepperQty('${productId}', -1)">−</button>
+        <span class="qs-count">${qty}</span>
+        <button class="qs-btn" onclick="handleStepperQty('${productId}', 1)">+</button>
+      </div>`;
+    }
+
+    function refreshWidget(productId) {
+      const wrapper = document.getElementById('cartWidget-' + productId);
+      if (!wrapper) return;
+      const p = PRODUCTS.find(pr => pr.id === productId);
+      const inCart = cart.find(c => c.id === productId);
+      const qty = inCart ? inCart.qty : 0;
+      wrapper.innerHTML = qty > 0
+        ? buildStepper(productId, qty, p.btnColor)
+        : buildAddBtn(productId, p.btnColor);
+    }
+
+    window.handleAddToCart = function(productId) {
       addToCart(productId);
       const p = PRODUCTS.find(pr => pr.id === productId);
       showToast(`${p.name} added to cart!`);
-      btn.classList.add('added');
-      btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Added!`;
-      setTimeout(() => {
-        btn.classList.remove('added');
-        btn.style.background = p.btnColor;
-        btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> Add to Cart`;
-      }, 1500);
+      refreshWidget(productId);
+    };
+
+    window.handleStepperQty = function(productId, delta) {
+      updateQty(productId, delta);
+      const p = PRODUCTS.find(pr => pr.id === productId);
+      const inCart = cart.find(c => c.id === productId);
+      if (delta > 0) {
+        showToast(`${p.name} — qty ${inCart.qty}`);
+      } else if (!inCart) {
+        showToast(`${p.name} removed from cart`);
+      }
+      refreshWidget(productId);
     };
 
     /* ---- Render Cart ---- */
@@ -1861,11 +1937,13 @@
     window.changeQty = function(id, delta) {
       updateQty(id, delta);
       renderCart();
+      refreshWidget(id);
     };
 
     window.removeItem = function(id) {
       removeFromCart(id);
       renderCart();
+      refreshWidget(id);
       showToast('Item removed from cart');
     };
 
@@ -1873,6 +1951,7 @@
       const total = getCartTotal() + 2.99;
       cart = [];
       saveCart();
+      PRODUCTS.forEach(p => refreshWidget(p.id));
       const body = document.getElementById('cartBody');
       body.innerHTML = `
         <div class="checkout-success">
